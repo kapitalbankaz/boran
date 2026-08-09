@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Borani Lounge</title>
+  <link rel="icon" type="image/jpg" href="images/logo.jpg" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="showHome()">
+      <img src="images/logo.jpg" alt="Borani Lounge" class="nav-logo-img" />
+    </div>
+    <button class="nav-toggle" id="navToggle" onclick="toggleNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#" onclick="showHome(); closeNav()">Ana Səhifə</a></li>
+      <li><a href="#" onclick="showPage('menu'); closeNav()">Menyu</a></li>
+      <li><a href="#" onclick="showPage('gallery'); closeNav()">Qalerya</a></li>
+      <li><a href="#" onclick="showPage('reservation'); closeNav()">Rezervasiya</a></li>
+      <li><a href="#" onclick="showPage('faq'); closeNav()">FAQ</a></li>
+      <li><a href="#" onclick="showPage('vacancy'); closeNav()">Vakansiya</a></li>
+    </ul>
+    <button class="cart-btn" id="cartBtn" onclick="toggleCart()" aria-label="Səbət">
+      <i class="fas fa-shopping-basket"></i>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════ HOME PAGE ═══════════════════════ -->
+<div id="homePage" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <img src="images/logo.jpg" alt="Borani Lounge" class="hero-logo" />
+      <p class="hero-tagline">Ləzzət, Rahatlıq, Xoş Vaxt</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('reservation')">Rezervasiya Et</button>
+        <button class="btn-outline" onclick="showPage('menu')">Menyuya Bax</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section about-section" id="haqqinda">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Haqqımızda</span>
+        <h2 class="section-title">Borani Lounge'a Xoş Gəldiniz</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>Borani Lounge — şəhərin mərkəzində yerləşən, müasir atmosfer və ənənəvi Azərbaycan qonaqpərvərliyi ilə fərqlənən bir məkandır. Biz hər bir qonağımıza unudulmaz təcrübə yaşatmağı hədəfləyirik.</p>
+          <p>Seçkin içki kolleksiyamız, füsunkar mühitimiz və peşəkar komandamız ilə gecənizi daha xüsusi edən bir lounge kimi fəaliyyət göstəririk. İstər dostlarınızla, istərsə də iş görüşmələri üçün Borani Lounge sizin üçündür.</p>
+          <div class="about-stats">
+            <div class="stat">
+              <span class="stat-num">5+</span>
+              <span class="stat-label">İl Təcrübə</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">50+</span>
+              <span class="stat-label">Menyu Seçimi</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">1000+</span>
+              <span class="stat-label">Məmnun Müştəri</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-image">
+          <img src="images/cocktails.jpg" alt="Borani Lounge Kokteyllər" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKING HOURS -->
+  <section class="section hours-section" id="issaatlari">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Cədvəl</span>
+        <h2 class="section-title">İş Saatları</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="hours-grid">
+        <div class="hours-card">
+          <div class="hours-icon"><i class="fas fa-sun"></i></div>
+          <h3>Bazar ertəsi – Cümə</h3>
+          <p class="hours-time">12:00 – 00:00</p>
+          <p class="hours-note">Hər gün açıq</p>
+        </div>
+        <div class="hours-card featured">
+          <div class="hours-icon"><i class="fas fa-moon"></i></div>
+          <h3>Şənbə – Bazar</h3>
+          <p class="hours-time">12:00 – 02:00</p>
+          <p class="hours-note">Həftə sonu uzadılmış</p>
+        </div>
+        <div class="hours-card">
+          <div class="hours-icon"><i class="fas fa-calendar-alt"></i></div>
+          <h3>Bayram Günləri</h3>
+          <p class="hours-time">13:00 – 01:00</p>
+          <p class="hours-note">Xüsusi cədvəl</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact-section" id="elaqe">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Bizimlə Əlaqə</span>
+        <h2 class="section-title">Əlaqə</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="contact-grid">
+        <a class="contact-card" href="https://wa.me/994559406018" target="_blank" rel="noopener">
+          <div class="contact-icon whatsapp"><i class="fab fa-whatsapp"></i></div>
+          <h3>WhatsApp</h3>
+          <p>+994 55 940 60 18</p>
+          <span class="contact-action">Mesaj Göndər</span>
+        </a>
+        <a class="contact-card" href="https://www.instagram.com/borani_lounge/" target="_blank" rel="noopener">
+          <div class="contact-icon instagram"><i class="fab fa-instagram"></i></div>
+          <h3>Instagram</h3>
+          <p>@borani_lounge</p>
+          <span class="contact-action">Profili İzlə</span>
+        </a>
+        <a class="contact-card" href="https://www.google.com/maps/place/Bak%C4%B1/@40.3947365,49.6898016,32622m/data=!3m2!1e3!4b1!4m6!3m5!1s0x40307d6bd6211cf9:0x343f6b5e7ae56c6b!8m2!3d40.4092617!4d49.8670924!16zL20vMDFnZjU?entry=ttu&g_ep=EgoyMDI2MDcyOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">
+          <div class="contact-icon maps"><i class="fas fa-map-marker-alt"></i></div>
+          <h3>Ünvan</h3>
+          <p>Bakı, Azərbaycan</p>
+          <span class="contact-action">Xəritədə Aç</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</div><!-- end #homePage -->
+
+
+<!-- ═══════════════════════ MENU PAGE ═══════════════════════ -->
+<div id="menuPage" class="page">
+  <div class="page-header">
+    <button class="back-btn" onclick="goBack()"><i class="fas fa-arrow-left"></i> Geri</button>
+    <h1 class="page-title">Menyu</h1>
+  </div>
+  <div class="menu-content container">
+
+    <!-- Category tabs -->
+    <div class="menu-tabs" id="menuTabs">
+      <button class="menu-tab active" data-cat="soyuq">Soyuq Qəlyanaltılar</button>
+      <button class="menu-tab" data-cat="isti">İsti Qəlyanaltılar</button>
+      <button class="menu-tab" data-cat="kokteyl">Alkoqollu Kokteyllər</button>
+      <button class="menu-tab" data-cat="soft">Alkoqolsuz İçkilər</button>
+    </div>
+
+    <!-- Soyuq Qəlyanaltılar -->
+    <div class="menu-category active" id="cat-soyuq">
+      <div class="menu-grid" id="grid-soyuq"></div>
+    </div>
+
+    <!-- İsti Qəlyanaltılar -->
+    <div class="menu-category" id="cat-isti">
+      <div class="menu-grid" id="grid-isti"></div>
+    </div>
+
+    <!-- Kokteyllər -->
+    <div class="menu-category" id="cat-kokteyl">
+      <div class="menu-grid" id="grid-kokteyl"></div>
+    </div>
+
+    <!-- Soft İçkilər -->
+    <div class="menu-category" id="cat-soft">
+      <div class="menu-grid" id="grid-soft"></div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ═══════════════════════ GALLERY PAGE ═══════════════════════ -->
+<div id="galleryPage" class="page">
+  <div class="page-header">
+    <button class="back-btn" onclick="goBack()"><i class="fas fa-arrow-left"></i> Geri</button>
+    <h1 class="page-title">Qalerya</h1>
+  </div>
+  <div class="container gallery-content">
+    <div class="gallery-grid">
+      <div class="gallery-item large">
+        <img src="images/cocktails.jpg" alt="Borani Kokteyllər" loading="lazy" />
+        <div class="gallery-overlay"><span>Alkoqollu Kokteyllər</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="images/dolma.jpg" alt="Borani Dolma" loading="lazy" />
+        <div class="gallery-overlay"><span>Ləzzətli Yeməklər</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="images/logo.jpg" alt="Borani Lounge" loading="lazy" />
+        <div class="gallery-overlay"><span>Borani Lounge</span></div>
+      </div>
+    </div>
+    <p class="gallery-note">Daha çox şəkil üçün Instagram səhifəmizi izləyin: <a href="https://www.instagram.com/borani_lounge/" target="_blank">@borani_lounge</a></p>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════ RESERVATION PAGE ═══════════════════════ -->
+<div id="reservationPage" class="page">
+  <div class="page-header">
+    <button class="back-btn" onclick="goBack()"><i class="fas fa-arrow-left"></i> Geri</button>
+    <h1 class="page-title">Rezervasiya</h1>
+  </div>
+  <div class="container reservation-content">
+    <div class="reservation-wrapper">
+      <div class="reservation-info">
+        <h2>Masa Rezervasiyası</h2>
+        <p>Borani Lounge'da yerinizi qabaqcadan təmin edin. Formunu doldurun, təsdiq üçün sizinlə WhatsApp vasitəsilə əlaqə saxlayacağıq.</p>
+        <div class="res-contacts">
+          <a href="https://wa.me/994559406018" target="_blank" class="res-contact-link">
+            <i class="fab fa-whatsapp"></i> +994 55 940 60 18
+          </a>
+          <a href="https://www.instagram.com/borani_lounge/" target="_blank" class="res-contact-link">
+            <i class="fab fa-instagram"></i> @borani_lounge
+          </a>
+        </div>
+      </div>
+      <form class="reservation-form" id="reservationForm" onsubmit="submitReservation(event)">
+        <div class="form-group">
+          <label for="resName"><i class="fas fa-user"></i> Ad Soyad *</label>
+          <input type="text" id="resName" placeholder="Adınızı daxil edin" required />
+        </div>
+        <div class="form-group">
+          <label for="resPhone"><i class="fas fa-phone"></i> Telefon Nömrəsi *</label>
+          <input type="tel" id="resPhone" placeholder="+994 XX XXX XX XX" required />
+        </div>
+        <div class="form-group">
+          <label for="resDate"><i class="fas fa-calendar"></i> Tarix *</label>
+          <input type="date" id="resDate" required />
+        </div>
+        <div class="form-group">
+          <label for="resTime"><i class="fas fa-clock"></i> Saat *</label>
+          <input type="time" id="resTime" required />
+        </div>
+        <div class="form-group">
+          <label for="resGuests"><i class="fas fa-users"></i> Qonaq Sayı *</label>
+          <select id="resGuests" required>
+            <option value="">Seçin</option>
+            <option value="1">1 nəfər</option>
+            <option value="2">2 nəfər</option>
+            <option value="3">3 nəfər</option>
+            <option value="4">4 nəfər</option>
+            <option value="5">5 nəfər</option>
+            <option value="6+">6+ nəfər</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="resNote"><i class="fas fa-comment"></i> Qeyd (İstəyə bağlı)</label>
+          <textarea id="resNote" rows="3" placeholder="Xüsusi istəklərinizi qeyd edin..."></textarea>
+        </div>
+        <button type="submit" class="btn-submit">
+          <i class="fab fa-whatsapp"></i> WhatsApp ilə Göndər
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════ FAQ PAGE ═══════════════════════ -->
+<div id="faqPage" class="page">
+  <div class="page-header">
+    <button class="back-btn" onclick="goBack()"><i class="fas fa-arrow-left"></i> Geri</button>
+    <h1 class="page-title">Tez-tez Verilən Suallar</h1>
+  </div>
+  <div class="container faq-content">
+    <div class="faq-list" id="faqList"></div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════ VACANCY PAGE ═══════════════════════ -->
+<div id="vacancyPage" class="page">
+  <div class="page-header">
+    <button class="back-btn" onclick="goBack()"><i class="fas fa-arrow-left"></i> Geri</button>
+    <h1 class="page-title">Vakansiyalar</h1>
+  </div>
+  <div class="container vacancy-content">
+    <p class="vacancy-intro">Borani Lounge ailəsinin bir hissəsi olmaq istəyirsiniz? Açıq vəzifələrimizə baxın!</p>
+    <div class="vacancy-grid" id="vacancyGrid"></div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════ CART SIDEBAR ═══════════════════════ -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3><i class="fas fa-shopping-basket"></i> Səbət</h3>
+    <button class="cart-close" onclick="closeCart()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty" id="cartEmpty">
+      <i class="fas fa-shopping-basket"></i>
+      <p>Səbət boşdur</p>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none;">
+    <div class="cart-total">
+      <span>Cəmi:</span>
+      <span id="cartTotal">0.00 AZN</span>
+    </div>
+    <button class="btn-order" onclick="submitOrder()">
+      <i class="fab fa-whatsapp"></i> Sifariş Et
+    </button>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════ PRODUCT MODAL ═══════════════════════ -->
+<div class="modal-overlay" id="productModal" onclick="closeProductModal(event)">
+  <div class="modal-card" id="modalCard">
+    <button class="modal-close" onclick="closeProductModal()"><i class="fas fa-times"></i></button>
+    <div class="modal-img-wrap" id="modalImgWrap"></div>
+    <div class="modal-body">
+      <h2 id="modalName"></h2>
+      <p id="modalDesc"></p>
+      <div class="modal-footer">
+        <span class="modal-price" id="modalPrice"></span>
+        <button class="btn-add-modal" id="modalAddBtn"><i class="fas fa-plus"></i> Səbətə Əlavə Et</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════ VACANCY MODAL ═══════════════════════ -->
+<div class="modal-overlay" id="vacancyModal" onclick="closeVacancyModal(event)">
+  <div class="modal-card" id="vacancyModalCard">
+    <button class="modal-close" onclick="closeVacancyModal()"><i class="fas fa-times"></i></button>
+    <div class="modal-body" id="vacancyModalBody"></div>
+  </div>
+</div>
+
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
